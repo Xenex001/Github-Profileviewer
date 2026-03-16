@@ -17,7 +17,9 @@ button.addEventListener('click', function () {
                 errorDiv.innerHTML = `
                 <h2>No User under this Name</h2>
                 `
+                //show error
             } else {
+                //show profile
                 errorDiv.innerHTML = ` `
                 resultsDiv.innerHTML = `
         <img src="${data.avatar_url}" />
@@ -26,7 +28,14 @@ button.addEventListener('click', function () {
         <h3>${data.bio ? data.bio : 'No bio available'}</h3>
         <p>Followers: ${data.followers}</p>
         <a href="${data.html_url}">View on GitHub</a>
-    `}
+    `
+                // then fetch repos
+                fetch('https://api.github.com/users/' + username + '/repos')
+                    .then(response => response.json())
+                    .then(repos => {
+                        console.log(repos)
+                    })
+            }
         })
 
 })
